@@ -37,6 +37,14 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy') {
+            steps {
+                echo 'Deploying to Kubernetes'
+                sh 'kubectl apply -f kubernetes/'
+                sh 'kubectl rollout status deployment/clouddeploy --timeout=120s'
+            }
+        }
     }
 
     post {
