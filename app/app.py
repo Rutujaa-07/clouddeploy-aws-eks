@@ -8,7 +8,7 @@ def home():
         "project": "CloudDeploy",
         "message": "Welcome to AWS DevOps Project",
         "status": "Running",
-        "version": "1.0"
+        "version": "2.0"
     })
 
 @app.route("/health")
