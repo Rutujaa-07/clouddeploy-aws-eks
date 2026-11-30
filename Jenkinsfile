@@ -10,7 +10,7 @@ pipeline {
                     $class: 'GitSCM',
                     branches: [[name: '*/main']],
                     userRemoteConfigs: [[
-                        url: 'https://github.com/rutujaa-07/clouddeploy-aws-eks.git'
+                        url: 'https://github.com/Rutujaa-07/clouddeploy-aws-eks.git'
                     ]]
                 ])
             }
@@ -38,9 +38,28 @@ pipeline {
             }
         }
 
+        stage('Push to AWS ECR') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'aws-ecr-credentials',
+                    usernameVariable: 'AWS_ACCESS_KEY_ID',
+                    passwordVariable: 'AWS_SECRET_ACCESS_KEY'
+                )]) {
+                    sh '''
+                        set -e
+                        aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 549198690420.dkr.ecr.ap-south-1.amazonaws.com
+
+                        docker tag clouddeploy-app:v1 549198690420.dkr.ecr.ap-south-1.amazonaws.com/clouddeploy-app:build-${BUILD_NUMBER}
+
+                        docker push 549198690420.dkr.ecr.ap-south-1.amazonaws.com/clouddeploy-app:build-${BUILD_NUMBER}
+                    '''
+                }
+            }
+        }
+
         stage('Deploy') {
             steps {
-                echo 'Deploying to Kubernetes'
+                echo 'Deploying to Local Kubernetes'
                 sh 'kubectl apply -f kubernetes/'
                 sh 'kubectl rollout status deployment/clouddeploy --timeout=120s'
             }
