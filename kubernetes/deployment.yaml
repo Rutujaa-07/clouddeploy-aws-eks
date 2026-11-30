@@ -1,0 +1,26 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: clouddeploy
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: clouddeploy
+
+  template:
+    metadata:
+      labels:
+        app: clouddeploy
+
+    spec:
+      containers:
+        - name: clouddeploy
+          image: clouddeploy-app:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
