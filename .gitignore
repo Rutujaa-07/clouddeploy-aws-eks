@@ -12,3 +12,10 @@ __pycache__/
 # Operating system files
 .DS_Store
 Thumbs.db
+# Terraform state and sensitive files
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+.terraform/
+.terraform.lock.hcl
