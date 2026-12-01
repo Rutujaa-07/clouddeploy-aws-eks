@@ -1,0 +1,26 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: clouddeploy-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: clouddeploy
+  template:
+    metadata:
+      labels:
+        app: clouddeploy
+    spec:
+      containers:
+        - name: clouddeploy-app
+          image: 549198690420.dkr.ecr.ap-south-1.amazonaws.com/clouddeploy-app:build-11
+          ports:
+            - containerPort: 5000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 5
+            periodSeconds: 10
